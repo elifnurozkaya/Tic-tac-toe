@@ -21,14 +21,11 @@ class Board
       row.map! {|cell| ' '}
     end
   end
+
+  def make_move(row,column,symbl)
+    @table[row+1][column+1] = symbl
+  end
+
 end
 
 
-wood_table = Board.new
-#wood_table.draw_board
-wood_table.change_board(0,0,'O')
-wood_table.change_board(1,1,'x')
-wood_table.draw_board
-wood_table.restart_board
-puts "i restarted it "
-wood_table.draw_board
