@@ -13,7 +13,7 @@ class Board
   end
 
   def change_board(row,column,symbol)
-    @table[row][column] = symbol
+    @table[row-1][column-1] = symbol
   end
 
   def restart_board
@@ -22,10 +22,30 @@ class Board
     end
   end
 
-  def make_move(row,column,symbl)
-    @table[row+1][column+1] = symbl
+  def someone_won?
+    if @table[0][0] == @table[0][1] && @table[0][0] == @table[0][2] && @table[0][0] != " "
+      return @table[0][0]
+    elsif @table[1][0] == @table[1][1] && @table[1][0] == @table[1][2] && @table[1][0] != " "
+      return @table[1][0]
+    elsif @table[2][0] == @table[2][1] && @table[2][0] == @table[2][2] && @table[2][0] != " "
+      return @table[2][0]
+    elsif @table[0][0] == @table[1][0] && @table[1][0] == @table[2][0] && @table[0][0] != " "
+      return @table[0][0]
+    elsif @table[0][1] == @table[1][1] && @table[1][1] == @table[2][1] && @table[1][1] != " "
+      return @table[0][1]
+    elsif @table[0][2] == @table[1][2] && @table[1][2] == @table[2][2] && @table[1][2] != " "
+      return @table[0][2]
+    elsif @table[0][0] == @table[1][1] && @table[1][1] == @table[2][2] && @table[0][0] != " "
+      return @table[0][0]
+    elsif @table[0][2] == @table[1][1] && @table[1][1] == @table[0][2] && @table[1][1] != " "
+      return @table[0][2]
+    else
+        return false
+    end
   end
 
+  
+  
 end
 
 

@@ -5,6 +5,7 @@ class ScoreTable
   end
 
   def show_score_table
+    puts ''
     puts "---Score Table---"
     puts "#{@score_table[0][0]}(#{@score_table[0][2]})   | #{@score_table[0][1]}"
     puts "-------------------"
@@ -27,5 +28,15 @@ class ScoreTable
 
     @score_table[0][0] = ''
     @score_table[1][0] = ''
+  end
+
+  def final_winner
+    if @score_table[0][1] < @score_table[1][1]
+      return "#{@score_table[1][0]} won!"
+    elsif @score_table[0][1] > @score_table[1][1]
+        return "#{@score_table[0][0]} won!"
+    else
+        return "It's a draw"
+    end
   end
 end
